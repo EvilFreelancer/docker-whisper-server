@@ -17,7 +17,7 @@ COPY . .
 RUN chmod +x /app/entrypoint.sh
 
 
-# Для реального определения нагрузки на GPU нужно раскоментировать соответствующий блок, иначе будет просто случайное число от 0 до 100
+# Optional GPU probes for Intel and AMD. NVIDIA uses NVML.
 # Установка intel_gpu_top для видеокарт Intel
 # RUN set -xe \
 #  && apt install -fyq intel-gpu-tools
