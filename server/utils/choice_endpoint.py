@@ -159,7 +159,7 @@ def select_best_server(endpoints):
 
     if not cloud_servers:  # Если нет облачных серверов, выбираем локальный
         _log.info("Нет облачных серверов, используем локальный сервер.")
-        return get_least_loaded_server(local_servers)
+        return get_least_loaded_server(local_servers, get_all_gpu_utilization())
 
     # Определяем веса для выбора между локальными и облачными серверами
     weights = [len(local_servers), len(cloud_servers)]
